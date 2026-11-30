@@ -46,6 +46,20 @@
         
         .file-card { transition: all 0.2s ease; }
         .file-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+
+        /* 悬浮与选中同色（对齐 OpenList 的 hoverColor: rgba(132,133,141,0.18)） */
+        .file-item-selected {
+            background-color: rgba(132, 133, 141, 0.18) !important;
+        }
+        .dark .file-item-selected {
+            background-color: rgba(132, 133, 141, 0.3) !important;
+        }
+        .file-row-hover:hover {
+            background-color: rgba(132, 133, 141, 0.18);
+        }
+        .dark .file-row-hover:hover {
+            background-color: rgba(132, 133, 141, 0.3);
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 transition-colors duration-300 h-screen flex flex-col font-sans">
@@ -55,8 +69,8 @@
 
         <div class="relative bg-white/90 dark:bg-slate-800/90 backdrop-blur-xl border border-white/50 dark:border-slate-700 p-8 rounded-2xl shadow-2xl w-full max-w-sm mx-4 transition-all duration-300">
             <div class="text-center mb-8">
-                <div class="mx-auto w-16 h-16 bg-indigo-50 dark:bg-indigo-900/30 rounded-full flex items-center justify-center mb-4 border border-indigo-100 dark:border-indigo-500/20">
-                    <i data-lucide="cloud" class="w-8 h-8 text-indigo-600 dark:text-indigo-400"></i>
+                <div class="mx-auto w-16 h-16 bg-blue-50 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-4 border border-blue-100 dark:border-blue-500/20">
+                    <i data-lucide="cloud" class="w-8 h-8 text-blue-600 dark:text-blue-400"></i>
                 </div>
                 <h2 class="text-2xl font-bold text-slate-800 dark:text-white tracking-tight">欢迎回来</h2>
                 <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">请登录管理您的文件</p>
@@ -66,20 +80,20 @@
                 <div>
                     <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">账号</label>
                     <div class="relative group">
-                        <span class="absolute left-3 top-2.5 text-slate-400 group-focus-within:text-indigo-500 transition-colors"><i data-lucide="user" class="w-5 h-5"></i></span>
-                        <input type="text" id="loginUser" required class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-xl py-2.5 pl-10 pr-4 outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-400" placeholder="Username">
+                        <span class="absolute left-3 top-2.5 text-slate-400 group-focus-within:text-blue-500 transition-colors"><i data-lucide="user" class="w-5 h-5"></i></span>
+                        <input type="text" id="loginUser" required class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-xl py-2.5 pl-10 pr-4 outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all placeholder:text-slate-400" placeholder="Username">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">密码</label>
                     <div class="relative group">
-                        <span class="absolute left-3 top-2.5 text-slate-400 group-focus-within:text-indigo-500 transition-colors"><i data-lucide="lock" class="w-5 h-5"></i></span>
-                        <input type="password" id="loginPass" required class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-xl py-2.5 pl-10 pr-4 outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-400" placeholder="••••••••">
+                        <span class="absolute left-3 top-2.5 text-slate-400 group-focus-within:text-blue-500 transition-colors"><i data-lucide="lock" class="w-5 h-5"></i></span>
+                        <input type="password" id="loginPass" required class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-xl py-2.5 pl-10 pr-4 outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all placeholder:text-slate-400" placeholder="••••••••">
                     </div>
                 </div>
 
-                <button type="submit" id="loginBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2">
+                <button type="submit" id="loginBtn" class="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2">
                     <span>进入系统</span>
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
@@ -89,7 +103,7 @@
 
     <header class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-700 px-6 py-3 flex justify-between items-center z-40 sticky top-0 shadow-sm transition-colors">
         <div class="flex items-center gap-3">
-            <div class="bg-indigo-600 p-2 rounded-lg text-white shadow-indigo-200 dark:shadow-none shadow-lg">
+            <div class="bg-blue-600 p-2 rounded-lg text-white shadow-blue-200 dark:shadow-none shadow-lg">
                 <i data-lucide="cloud" class="w-6 h-6"></i>
             </div>
             <div>
@@ -99,13 +113,13 @@
         </div>
 
         <div class="flex items-center gap-3">
-            <div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-700/60 rounded-full px-4 py-2 border border-transparent focus-within:border-indigo-300 dark:focus-within:border-indigo-500 transition-all">
+            <div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-700/60 rounded-full px-4 py-2 border border-transparent focus-within:border-blue-300 dark:focus-within:border-blue-500 transition-all">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 dark:text-slate-500"></i>
                 <input type="text" id="searchInput" placeholder="搜索文件..." class="bg-transparent border-none outline-none text-sm ml-2 w-48 text-slate-600 dark:text-slate-300 placeholder:text-slate-400 dark:placeholder:text-slate-500">
             </div>
 
             <div class="flex bg-slate-100 dark:bg-slate-700 p-1 rounded-lg border border-slate-200 dark:border-slate-600">
-                <button onclick="setView('grid')" id="btn-grid" class="p-2 rounded-md transition-all shadow-sm bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400" title="网格视图"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>
+                <button onclick="setView('grid')" id="btn-grid" class="p-2 rounded-md transition-all shadow-sm bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400" title="网格视图"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>
                 <button onclick="setView('list')" id="btn-list" class="p-2 rounded-md transition-all text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300" title="列表视图"><i data-lucide="list" class="w-4 h-4"></i></button>
             </div>
 
@@ -124,7 +138,7 @@
     <div id="settingsModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center transition-opacity opacity-0" style="transition: opacity 0.2s;">
         <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 w-96 transform transition-all scale-95 border border-slate-100 dark:border-slate-700" style="transition: transform 0.2s;">
             <h2 class="text-lg font-bold mb-5 flex items-center gap-2 text-slate-800 dark:text-white">
-                <i data-lucide="settings" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i> 站点配置
+                <i data-lucide="settings" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i> 站点配置
             </h2>
             
             <div class="space-y-5">
@@ -132,7 +146,7 @@
                     <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">自定义域名 (CDN)</label>
                     <div class="relative">
                         <span class="absolute left-3 top-2.5 text-slate-400 dark:text-slate-500"><i data-lucide="globe" class="w-4 h-4"></i></span>
-                        <input type="text" id="customDomainInput" placeholder="https://cdn.example.com" class="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 rounded-lg pl-9 pr-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all text-slate-600 dark:text-slate-300">
+                        <input type="text" id="customDomainInput" placeholder="https://cdn.example.com" class="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 rounded-lg pl-9 pr-3 py-2 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition-all text-slate-600 dark:text-slate-300">
                     </div>
                 </div>
 
@@ -143,7 +157,7 @@
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" id="cdnPreviewToggle" class="sr-only peer">
-                        <div class="w-9 h-5 bg-slate-300 dark:bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                        <div class="w-9 h-5 bg-slate-300 dark:bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
                     </label>
                 </div>
 
@@ -154,17 +168,17 @@
                         <label class="text-sm font-bold text-slate-700 dark:text-slate-300">图片自动压缩 (WebP)</label>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" id="webpToggle" class="sr-only peer" onchange="toggleQualityInput()">
-                            <div class="w-11 h-6 bg-slate-200 dark:bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                            <div class="w-11 h-6 bg-slate-200 dark:bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                         </label>
                     </div>
                     
                     <div id="qualitySetting" class="transition-all duration-300 overflow-hidden max-h-20 opacity-100">
-                        <div class="bg-indigo-50 dark:bg-indigo-900/20 rounded-lg p-3 mt-2">
+                        <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3 mt-2">
                             <div class="flex justify-between text-xs mb-1 text-slate-500 dark:text-slate-400">
                                 <span>压缩质量</span>
-                                <span id="qualityValue" class="font-mono font-bold text-indigo-600 dark:text-indigo-400">0.8</span>
+                                <span id="qualityValue" class="font-mono font-bold text-blue-600 dark:text-blue-400">0.8</span>
                             </div>
-                            <input type="range" id="qualityInput" min="0.1" max="1.0" step="0.1" value="0.8" class="w-full h-2 bg-indigo-200 dark:bg-indigo-700 rounded-lg appearance-none cursor-pointer accent-indigo-600" oninput="document.getElementById('qualityValue').innerText = this.value">
+                            <input type="range" id="qualityInput" min="0.1" max="1.0" step="0.1" value="0.8" class="w-full h-2 bg-blue-200 dark:bg-blue-700 rounded-lg appearance-none cursor-pointer accent-blue-600" oninput="document.getElementById('qualityValue').innerText = this.value">
                         </div>
                         <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5 ml-1">上传图片(除SVG/GIF)转为 WebP 以节省空间。</p>
                     </div>
@@ -173,17 +187,17 @@
 
             <div class="mt-8 flex justify-end gap-3">
                 <button onclick="toggleSettings()" class="px-4 py-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg transition-colors">取消</button>
-                <button onclick="saveSettings()" class="px-4 py-2 text-sm font-medium bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 shadow-lg shadow-indigo-200 dark:shadow-none transition-all hover:-translate-y-0.5">保存配置</button>
+                <button onclick="saveSettings()" class="px-4 py-2 text-sm font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700 shadow-lg shadow-blue-200 dark:shadow-none transition-all hover:-translate-y-0.5">保存配置</button>
             </div>
         </div>
     </div>
 
     <main class="flex-1 overflow-hidden flex flex-col p-4 md:p-6 max-w-[1600px] mx-auto w-full">
         
-        <div id="dropZone" class="group relative border-2 border-dashed border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-6 bg-white dark:bg-slate-800 hover:bg-indigo-50/30 dark:hover:bg-slate-700/30 hover:border-indigo-400 dark:hover:border-indigo-600 transition-all cursor-pointer mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+        <div id="dropZone" class="group relative border-2 border-dashed border-blue-100 dark:border-blue-900/50 rounded-2xl p-6 bg-white dark:bg-slate-800 hover:bg-blue-50/30 dark:hover:bg-slate-700/30 hover:border-blue-400 dark:hover:border-blue-600 transition-all cursor-pointer mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
             <input type="file" id="fileInput" multiple class="hidden">
             <div class="flex items-center gap-4 pointer-events-none">
-                <div class="w-12 h-12 bg-indigo-100 dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div class="w-12 h-12 bg-blue-100 dark:bg-slate-700 text-blue-600 dark:text-blue-300 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
                     <i data-lucide="upload-cloud" class="w-6 h-6"></i>
                 </div>
                 <div>
@@ -191,30 +205,21 @@
                     <p class="text-sm text-slate-400 dark:text-slate-500">支持批量上传，图片自动转 WebP</p>
                 </div>
             </div>
-            <div class="flex items-center border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg overflow-visible focus-within:ring-2 ring-indigo-500/20 relative z-50" onclick="event.stopPropagation()">
-                
-                <span class="pl-3 pr-2 text-slate-400 dark:text-slate-500"><i data-lucide="folder-open" class="w-4 h-4"></i></span>
-                
-                <input type="text" id="uploadPath" placeholder="上传路径 (可选)" class="py-2 text-sm outline-none w-32 sm:w-48 text-slate-600 dark:text-slate-300 placeholder:text-slate-300 dark:placeholder:text-slate-500 bg-transparent">
-                
-                <div class="relative group px-2 py-2 cursor-help">
-                    <i data-lucide="circle-alert" class="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors"></i>
-                    
-                    <div class="absolute top-full right-0 mt-3 w-64 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs rounded-lg p-4 shadow-xl border border-slate-200 dark:border-slate-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 text-left leading-relaxed pointer-events-none transform origin-top scale-95 group-hover:scale-100 z-50">
-                        <p class="font-bold mb-2 text-indigo-600 dark:text-indigo-400 text-sm flex items-center gap-1">
-                            <i data-lucide="lightbulb" class="w-3 h-3"></i> 路径小贴士
-                        </p>
-                        <p>输入如 <span class="bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 rounded text-indigo-500 dark:text-indigo-400 font-mono border border-slate-200 dark:border-slate-700">photos/scenery/</span></p>
-                        <p class="mt-1 text-slate-400 dark:text-slate-500">系统会自动将文件归类到该文件夹。</p>
-                        <div class="absolute -top-1.5 right-2.5 w-3 h-3 bg-white dark:bg-slate-800 border-t border-l border-slate-200 dark:border-slate-700 rotate-45"></div>
-                    </div>
-                </div>
+            <div class="flex items-center gap-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg px-3 py-2 max-w-[65vw] sm:max-w-xs" title="文件将上传到当前所在的文件夹">
+                <span class="text-slate-400 dark:text-slate-500 flex-shrink-0"><i data-lucide="folder-open" class="w-4 h-4"></i></span>
+                <span class="text-xs text-slate-400 dark:text-slate-500 flex-shrink-0">上传到</span>
+                <span id="uploadTarget" class="text-sm font-mono font-bold text-blue-600 dark:text-blue-400 truncate">/</span>
             </div>
         </div>
 
         <div class="flex items-center justify-between mb-4 px-1">
             <div class="flex items-center gap-2 text-sm font-medium" id="breadcrumb"></div>
-            <span class="text-xs text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-800 px-2 py-1 rounded border border-slate-100 dark:border-slate-700 shadow-sm" id="fileCount">0 items</span>
+            <div class="flex items-center gap-1.5">
+                <span class="text-xs text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-800 px-2 py-1 rounded border border-slate-100 dark:border-slate-700 shadow-sm" id="fileCount">0 items</span>
+                <button id="refreshBtn" onclick="refreshList()" title="刷新列表" class="p-1.5 rounded-md text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 transition-colors">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
         </div>
 
         <div class="flex-1 overflow-y-auto pr-2 no-scrollbar" id="scrollContainer">
@@ -222,10 +227,52 @@
         </div>
     </main>
 
+    <!-- 批量操作栏 -->
+    <div id="selectionBar" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] w-max max-w-[95vw]">
+        <div class="flex items-center gap-1 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl rounded-2xl px-2.5 py-2">
+            <span id="selectionCount" class="text-sm font-bold text-slate-700 dark:text-slate-200 px-2 whitespace-nowrap">已选 0 项</span>
+            <div class="w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
+            <button data-bulk="download" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="下载">
+                <i data-lucide="download" class="w-4 h-4"></i><span class="hidden sm:inline">下载</span>
+            </button>
+            <button data-bulk="copy" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="复制">
+                <i data-lucide="copy" class="w-4 h-4"></i><span class="hidden sm:inline">复制</span>
+            </button>
+            <button data-bulk="move" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="移动">
+                <i data-lucide="folder-input" class="w-4 h-4"></i><span class="hidden sm:inline">移动</span>
+            </button>
+            <button data-bulk="delete" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors" title="删除">
+                <i data-lucide="trash-2" class="w-4 h-4"></i><span class="hidden sm:inline">删除</span>
+            </button>
+            <div class="w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
+            <button data-bulk="clear" class="p-2 rounded-lg text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="取消选择">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 右键菜单 -->
+    <div id="contextMenu" class="hidden fixed z-[150] w-52 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl py-1.5 text-sm overflow-hidden"></div>
+
+    <!-- 重命名弹窗 -->
+    <div id="renameModal" class="hidden fixed inset-0 z-[120] flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/30 dark:bg-slate-900/60 backdrop-blur-sm" onclick="closeRename()"></div>
+        <div class="relative bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-700 p-6 w-full max-w-sm mx-4">
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+                <i data-lucide="pencil" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i> 重命名
+            </h3>
+            <input id="renameInput" type="text" autocomplete="off" class="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none text-slate-700 dark:text-slate-200 transition-all" onkeydown="if(event.key==='Enter'){event.preventDefault();submitRename()}else if(event.key==='Escape'){closeRename()}">
+            <div class="mt-6 flex justify-end gap-3">
+                <button onclick="closeRename()" class="px-4 py-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg transition-colors">取消</button>
+                <button id="renameConfirm" onclick="submitRename()" class="px-4 py-2 text-sm font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700 shadow-lg shadow-blue-200 dark:shadow-none transition-all">确定</button>
+            </div>
+        </div>
+    </div>
+
     <div id="toast" class="fixed bottom-6 right-6 z-[200]"></div>
 
     <div id="loading" class="fixed inset-0 bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm z-[200] hidden flex-col items-center justify-center">
-        <div class="animate-spin text-indigo-600 dark:text-indigo-400 mb-2"><i data-lucide="loader-2" class="w-10 h-10"></i></div>
+        <div class="animate-spin text-blue-600 dark:text-blue-400 mb-2"><i data-lucide="loader-2" class="w-10 h-10"></i></div>
         <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Processing...</p>
     </div>
 
@@ -234,7 +281,14 @@
         let currentPath = '';
         let customDomain = localStorage.getItem('customDomain') || '';
         let viewMode = localStorage.getItem('viewMode') || 'grid';
-        let allFiles = []; // 保存当前文件数据，防止切换视图时清空
+        let allFiles = [];        // 当前目录的完整数据
+        let visibleItems = [];    // 当前实际渲染的顺序（供 Shift 范围选择）
+        let selectedKeys = new Set();
+        let lastClickedIndex = -1;
+        let clipboardState = null; // { mode: 'copy' | 'move', keys: [] }
+        let renamingKey = null;
+        let suppressClickUntil = 0;
+        let loadSeq = 0; // 防止慢请求覆盖新目录的列表
 
         // === 1. 初始化逻辑 ===
         document.addEventListener('DOMContentLoaded', async () => {
@@ -267,39 +321,73 @@
             // 更新顶部域名指示器
             updateDomainStatus();
 
+            // 打开页面先显示加载骨架
+            renderSkeleton();
+
             // 尝试加载文件 (鉴权检查)
             try {
                 const res = await fetch(`/api/list?prefix=`);
                 if (res.status === 401) {
+                    document.getElementById('fileList').innerHTML = '';
+                    document.getElementById('fileCount').innerText = '0 items';
                     document.getElementById('loginModal').classList.remove('hidden');
                 } else if (res.ok) {
                     document.getElementById('loginModal').classList.add('hidden');
                     const data = await res.json();
-                    allFiles = data; // 保存数据到全局
-                    renderFiles(data);
-                    updateBreadcrumb('');
+                    if (loadSeq === 0) { // 期间没有发生导航请求才渲染
+                        allFiles = data; // 保存数据到全局
+                        renderFiles(data);
+                        updateBreadcrumb('');
+                        updateUploadTarget();
+                    }
+                } else {
+                    renderLoadError();
                 }
             } catch (e) {
                 console.error(e);
+                renderLoadError();
             }
         });
 
         // === 2. 核心功能：加载文件 ===
-        async function loadFiles(prefix) {
-            setLoading(true);
+        async function loadFiles(prefix, opts) {
+            const silent = !!(opts && opts.silent);
+            const seq = ++loadSeq;
+            if (!silent) setLoading(true);
             currentPath = prefix;
+            selectedKeys.clear();
+            lastClickedIndex = -1;
+            applySelection();
             updateBreadcrumb(prefix);
+            updateUploadTarget();
             try {
-                const res = await fetch(`/api/list?prefix=${encodeURIComponent(prefix)}`);
+                const res = await fetch(`/api/list?prefix=${encodeURIComponent(prefix)}`, { signal: AbortSignal.timeout(60000) });
+                if (seq !== loadSeq) return; // 已有更新的请求，丢弃本次结果
                 if (res.status === 401) return location.reload(); // 如果 session 过期
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
+                if (seq !== loadSeq) return;
                 allFiles = data; // 更新全局数据
                 renderFiles(data);
             } catch(e) { 
-                console.error(e); 
-                showToast('加载失败', '检查网络', 'error'); 
+                if (seq === loadSeq) {
+                    console.error(e); 
+                    showToast('加载失败', '检查网络或存储配置', 'error'); 
+                }
             } finally {
-                setLoading(false);
+                if (seq === loadSeq && !silent) setLoading(false);
+            }
+        }
+
+        // 刷新当前目录（不显示全屏遮罩，按钮图标转圈）
+        async function refreshList() {
+            const btn = document.getElementById('refreshBtn');
+            const icon = btn ? btn.querySelector('svg') : null;
+            if (icon) icon.classList.add('animate-spin');
+            try {
+                await loadFiles(currentPath, { silent: true });
+            } finally {
+                if (icon) icon.classList.remove('animate-spin');
             }
         }
 
@@ -307,150 +395,213 @@
         function renderFiles(items) {
             const container = document.getElementById('fileList');
             const isGrid = viewMode === 'grid';
-            
-            // 动态设置容器样式
+            visibleItems = items || [];
+
+            // 列表视图表头（OpenList 风格）
+            const listHeaderHtml = `<div class="flex items-center gap-3 px-4 py-2 bg-slate-50/70 dark:bg-slate-800/70 border-b border-slate-100 dark:border-slate-700 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span class="flex-1">名称</span>
+                <span class="hidden sm:block w-24 text-right">大小</span>
+                <span class="hidden lg:block w-40 text-right">修改时间</span>
+                <span class="hidden lg:block w-20"></span>
+            </div>`;
+
+            // 动态设置容器样式：列表视图用一个整体白色容器（同 OpenList）
             container.className = isGrid 
                 ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-fade-in'
-                : 'flex flex-col gap-3 animate-fade-in';
+                : 'flex flex-col bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden animate-fade-in';
             
             // 更新计数
-            document.getElementById('fileCount').innerText = `${items ? items.length : 0} items`;
+            document.getElementById('fileCount').innerText = `${visibleItems.length} items`;
 
-            if (!items || items.length === 0) {
-                container.innerHTML = `<div class="col-span-full py-20 flex flex-col items-center text-slate-300 dark:text-slate-600"><i data-lucide="ghost" class="w-16 h-16 mb-4 opacity-50"></i><p>无文件</p></div>`;
+            if (visibleItems.length === 0) {
+                container.className = 'flex flex-col animate-fade-in';
+                container.innerHTML = `<div class="w-full py-20 flex flex-col items-center text-slate-300 dark:text-slate-600"><i data-lucide="ghost" class="w-16 h-16 mb-4 opacity-50"></i><p>无文件</p></div>`;
+                applySelection();
                 lucide.createIcons();
                 return;
             }
 
-            container.innerHTML = items.map(item => {
-                const folderName = item.key.replace(currentPath, '').replace('/', '');
-                
+            const tableHeader = isGrid ? '' : listHeaderHtml;
+            container.innerHTML = tableHeader + visibleItems.map((item, index) => {
+                const name = escapeHtml(baseName(item.key));
+                const keyAttr = escapeHtml(item.key);
+                const itemAttrs = `data-key="${keyAttr}" data-index="${index}"${item.isFolder ? ' data-folder="1"' : ''}`;
+                const selectedClass = selectedKeys.has(item.key) ? ' file-item-selected' : '';
+
                 if (item.isFolder) {
                     // --- 渲染文件夹 ---
                     if (isGrid) {
                         return `
-                        <div onclick="loadFiles('${item.key}')" class="file-card cursor-pointer bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl p-6 flex flex-col items-center justify-center aspect-[4/3] group">
-                            <div class="w-16 h-16 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-500 dark:text-indigo-400 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <div ${itemAttrs} class="file-card cursor-pointer select-none bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl p-6 flex flex-col items-center justify-center aspect-[4/3] group${selectedClass}">
+                            <div class="w-16 h-16 bg-blue-50 dark:bg-blue-900/30 text-blue-500 dark:text-blue-400 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                                 <i data-lucide="folder" class="w-8 h-8 fill-current"></i>
                             </div>
-                            <span class="font-bold text-slate-700 dark:text-slate-200 truncate max-w-full">${folderName}</span>
+                            <span class="font-bold text-slate-700 dark:text-slate-200 truncate max-w-full">${name}</span>
                             <span class="text-xs text-slate-400 dark:text-slate-500 mt-1">Folder</span>
                         </div>`;
-                    } else {
-                        return `
-                        <div onclick="loadFiles('${item.key}')" class="cursor-pointer bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl p-3 flex items-center hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-                            <i data-lucide="folder" class="w-6 h-6 text-indigo-500 mr-4 fill-current ml-2"></i>
-                            <span class="font-bold text-slate-700 dark:text-slate-200 text-sm">${folderName}</span>
-                        </div>`;
                     }
-                } else {
-                    // --- 渲染文件 ---
-                    const fileName = item.key.replace(currentPath, '');
-                    const category = getFileCategory(fileName);
-                    const uploadedTime = item.uploaded ? dayjs(item.uploaded).format('MM/DD HH:mm') : '-';
-                    const proxyUrl = `${window.location.origin}/api/file/${item.key}`;
-                    const publicUrl = customDomain ? `${customDomain}/${item.key}` : proxyUrl;
-                    const useCdnPreview = localStorage.getItem('previewViaCDN') === 'true';
-                    const previewSrc = (useCdnPreview && customDomain) ? publicUrl : proxyUrl;
-
-                    // 生成预览 HTML
-                    let previewHtml = '';
-                    if (isGrid) {
-                         if (category.type === 'audio') {
-                             previewHtml = `<div class="w-full h-full flex items-center justify-center bg-slate-50 dark:bg-slate-700 p-4"><audio controls class="w-full h-8 block" preload="none"><source src="${previewSrc}"></audio></div>`;
-                         } else if (category.type === 'video') {
-                             previewHtml = `<div class="w-full h-full bg-black flex items-center justify-center"><video controls playsinline preload="metadata" class="w-full h-full object-contain" onplay="event.stopPropagation(); event.preventDefault();" onclick="event.stopPropagation();"><source src="${previewSrc}" type="${getMimeType(fileName)}"></video></div>`;
-                         } else if (category.type === 'image') {
-                             previewHtml = `<img src="${previewSrc}" loading="lazy" class="w-full h-full object-cover">`;
-                         } else {
-                             previewHtml = `<div class="w-full h-full flex items-center justify-center bg-slate-50 dark:bg-slate-700"><i data-lucide="file-text" class="w-12 h-12 text-slate-300 dark:text-slate-600"></i></div>`;
-                         }
-                    } else {
-                        // 列表模式缩略图
-                        previewHtml = category.type === 'image' 
-                            ? `<img src="${previewSrc}" loading="lazy" class="w-full h-full object-cover">` 
-                            : `<i data-lucide="file" class="text-slate-400 dark:text-slate-500 w-5 h-5"></i>`;
-                    }
-
-                    if (isGrid) {
-                        // === 网格项 ===
-                        return `
-                        <div class="file-card bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl shadow-sm overflow-hidden flex flex-col">
-                            <div class="p-3 flex items-center justify-between border-b border-slate-50 dark:border-slate-700">
-                                <div class="flex items-center gap-2 max-w-[85%]">
-                                    <i data-lucide="file" class="w-4 h-4 text-slate-400 dark:text-slate-500 flex-shrink-0"></i>
-                                    <span class="text-sm font-bold text-slate-700 dark:text-slate-200 truncate" title="${fileName}">${fileName}</span>
-                                </div>
+                    return `
+                    <div ${itemAttrs} class="group flex items-center gap-3 px-4 py-2.5 cursor-pointer select-none file-row-hover transition-colors border-b border-slate-100 dark:border-slate-700/60 last:border-b-0${selectedClass}">
+                        <div class="flex items-center gap-3 flex-1 min-w-0">
+                            <div class="w-7 h-7 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="folder" class="w-5 h-5 text-blue-500 dark:text-blue-400 fill-current"></i>
                             </div>
-                            <div class="h-40 w-full overflow-hidden relative">${previewHtml}</div>
-                            <div class="p-4 flex-1 flex flex-col gap-3">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-xs text-slate-400 dark:text-slate-500">${uploadedTime}</span>
-                                    <span class="text-[10px] px-2 py-0.5 rounded-full ${category.color} font-medium">${category.label}</span>
-                                </div>
-                                <div class="space-y-2">
-                                    <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-700/50 p-1.5 rounded-lg border border-slate-100 dark:border-slate-700">
-                                        <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 w-10 flex-shrink-0">Proxy</span>
-                                        <input readonly value="${proxyUrl}" class="flex-1 bg-transparent text-[10px] text-indigo-600 dark:text-indigo-400 truncate focus:outline-none" onclick="this.select()">
-                                        <button onclick="copyToClipboard('${proxyUrl}')" class="text-slate-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400"><i data-lucide="copy" class="w-3 h-3"></i></button>
-                                    </div>
-                                    <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-700/50 p-1.5 rounded-lg border border-slate-100 dark:border-slate-700">
-                                        <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 w-10 flex-shrink-0">CDN</span>
-                                        <input readonly value="${publicUrl}" class="flex-1 bg-transparent text-[10px] text-green-600 dark:text-green-400 truncate focus:outline-none" onclick="this.select()">
-                                        <button onclick="copyToClipboard('${publicUrl}')" class="text-slate-400 dark:text-slate-500 hover:text-green-600 dark:hover:text-green-400"><i data-lucide="copy" class="w-3 h-3"></i></button>
-                                    </div>
-                                </div>
-                                <div class="flex justify-between items-center mt-auto pt-2">
-                                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${formatSize(item.size)}</span>
-                                    <div class="flex gap-2">
-                                        <a href="${proxyUrl}" download="${fileName}" class="p-1.5 rounded-full hover:bg-indigo-50 dark:hover:bg-slate-700 text-slate-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400"><i data-lucide="download" class="w-4 h-4"></i></a>
-                                        <button onclick="deleteFile(event, '${item.key}')" class="p-1.5 rounded-full hover:bg-red-50 dark:hover:bg-slate-700 text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>`;
-                    } else {
-                        // === 列表项 ===
-                        return `
-                        <div class="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl p-3 flex flex-col lg:flex-row gap-4 hover:shadow-md transition-all group relative">
-                            <div class="flex items-center gap-4 flex-1 min-w-0">
-                                <div class="w-10 h-10 rounded-lg bg-slate-50 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 overflow-hidden border border-slate-100 dark:border-slate-700">
-                                    ${previewHtml}
-                                </div>
-                                <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-2">
-                                        <p class="font-bold text-slate-700 dark:text-slate-200 truncate text-sm" title="${fileName}">${fileName}</p>
-                                        <span class="text-[10px] ${category.color} px-1.5 py-0.5 rounded flex-shrink-0">${category.label}</span>
-                                    </div>
-                                    <div class="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500 mt-1">
-                                        <span class="font-mono text-slate-500 dark:text-slate-400 font-bold">${formatSize(item.size)}</span>
-                                        <span class="text-slate-300 dark:text-slate-600">|</span>
-                                        <span>${uploadedTime}</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-col justify-center gap-1.5 w-full lg:w-[45%] bg-slate-50/50 dark:bg-slate-700/50 p-2 rounded-lg border border-slate-100/50 dark:border-slate-700/50">
-                                <div class="flex items-center gap-2">
-                                    <div class="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold px-1.5 rounded flex-shrink-0 w-12 text-center">Proxy</div>
-                                    <input readonly value="${proxyUrl}" class="flex-1 bg-transparent text-[11px] text-slate-600 dark:text-slate-300 font-mono truncate focus:outline-none select-all" onclick="this.select()">
-                                    <button onclick="copyToClipboard('${proxyUrl}')" class="text-slate-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 p-0.5 rounded hover:bg-white dark:hover:bg-slate-700"><i data-lucide="copy" class="w-3 h-3"></i></button>
-                                </div>
-                                <div class="flex items-center gap-2 border-t border-slate-200/50 dark:border-slate-600/50 pt-1.5 sm:border-t-0 sm:pt-0">
-                                    <div class="bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-300 text-[10px] font-bold px-1.5 rounded flex-shrink-0 w-12 text-center">CDN</div>
-                                    <input readonly value="${publicUrl}" class="flex-1 bg-transparent text-[11px] text-slate-600 dark:text-slate-300 font-mono truncate focus:outline-none select-all" onclick="this.select()">
-                                    <button onclick="copyToClipboard('${publicUrl}')" class="text-slate-400 dark:text-slate-500 hover:text-green-600 dark:hover:text-green-400 p-0.5 rounded hover:bg-white dark:hover:bg-slate-700"><i data-lucide="copy" class="w-3 h-3"></i></button>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-1 justify-end lg:w-20 lg:border-l border-slate-100 dark:border-slate-700 pl-2">
-                                <a href="${proxyUrl}" download="${fileName}" class="p-2 rounded hover:bg-indigo-50 dark:hover:bg-slate-700 text-slate-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" title="下载"><i data-lucide="download" class="w-4 h-4"></i></a>
-                                <button onclick="deleteFile(event, '${item.key}')" class="p-2 rounded hover:bg-red-50 dark:hover:bg-slate-700 text-slate-400 dark:text-slate-500 hover:text-red-500 dark:hover:text-red-400 transition-colors" title="删除"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                            </div>
-                        </div>`;
-                    }
+                            <p class="text-sm font-medium text-slate-700 dark:text-slate-200 truncate">${name}</p>
+                        </div>
+                        <span class="hidden sm:block w-24 text-right text-xs text-slate-500 dark:text-slate-400 flex-shrink-0">-</span>
+                        <span class="hidden lg:block w-40 text-right text-xs text-slate-500 dark:text-slate-400 flex-shrink-0">-</span>
+                        <div class="hidden lg:flex w-20 justify-end items-center gap-0.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button data-delete="${keyAttr}" title="删除" class="p-1.5 rounded hover:bg-red-50 dark:hover:bg-slate-600 text-slate-400 dark:text-slate-500 hover:text-red-500 dark:hover:text-red-400 transition-colors"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                    </div>`;
                 }
+
+                // --- 渲染文件 ---
+                const category = getFileCategory(baseName(item.key));
+                const uploadedTime = item.uploaded ? dayjs(item.uploaded).format('MM/DD HH:mm') : '-';
+                const proxyUrl = proxyUrlFor(item.key);
+                const publicUrl = publicUrlFor(item.key);
+                const useCdnPreview = localStorage.getItem('previewViaCDN') === 'true';
+                const previewSrc = escapeHtml((useCdnPreview && customDomain) ? publicUrl : proxyUrl);
+
+                const copyBtn = (url, label, hoverClass) => `
+                    <button data-copy="${escapeHtml(url)}" title="复制 ${label} 链接" class="text-slate-400 dark:text-slate-500 ${hoverClass} transition-colors"><i data-lucide="copy" class="w-3 h-3"></i></button>`;
+
+                // 生成预览 HTML
+                let previewHtml = '';
+                if (isGrid) {
+                     if (category.type === 'audio') {
+                         previewHtml = `<div class="w-full h-full flex items-center justify-center bg-slate-50 dark:bg-slate-700 p-4"><audio controls class="w-full h-8 block" preload="none"><source src="${previewSrc}"></audio></div>`;
+                     } else if (category.type === 'video') {
+                         previewHtml = `<div class="w-full h-full bg-black flex items-center justify-center"><video controls playsinline preload="metadata" class="w-full h-full object-contain" onplay="event.stopPropagation(); event.preventDefault();" onclick="event.stopPropagation();"><source src="${previewSrc}" type="${getMimeType(baseName(item.key))}"></video></div>`;
+                     } else if (category.type === 'image') {
+                         previewHtml = `<img src="${previewSrc}" loading="lazy" class="w-full h-full object-cover">`;
+                     } else {
+                         previewHtml = `<div class="w-full h-full flex items-center justify-center bg-slate-50 dark:bg-slate-700"><i data-lucide="file-text" class="w-12 h-12 text-slate-300 dark:text-slate-600"></i></div>`;
+                     }
+                } else {
+                    previewHtml = category.type === 'image' 
+                        ? `<img src="${previewSrc}" loading="lazy" class="w-full h-full object-cover">` 
+                        : `<i data-lucide="file" class="text-slate-400 dark:text-slate-500 w-5 h-5"></i>`;
+                }
+
+                if (isGrid) {
+                    // === 网格项 ===
+                    return `
+                    <div ${itemAttrs} class="file-card cursor-pointer select-none bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl shadow-sm overflow-hidden flex flex-col${selectedClass}">
+                        <div class="p-3 flex items-center justify-between border-b border-slate-50 dark:border-slate-700">
+                            <div class="flex items-center gap-2 max-w-[85%]">
+                                <i data-lucide="file" class="w-4 h-4 text-slate-400 dark:text-slate-500 flex-shrink-0"></i>
+                                <span class="text-sm font-bold text-slate-700 dark:text-slate-200 truncate" title="${name}">${name}</span>
+                            </div>
+                        </div>
+                        <div class="h-40 w-full overflow-hidden relative">${previewHtml}</div>
+                        <div class="p-4 flex-1 flex flex-col gap-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-slate-400 dark:text-slate-500">${uploadedTime}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full ${category.color} font-medium">${category.label}</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-700/50 p-1.5 rounded-lg border border-slate-100 dark:border-slate-700">
+                                    <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 w-10 flex-shrink-0">Proxy</span>
+                                    <input readonly value="${escapeHtml(proxyUrl)}" class="flex-1 bg-transparent text-[10px] text-blue-600 dark:text-blue-400 truncate focus:outline-none" onclick="this.select()">
+                                    ${copyBtn(proxyUrl, 'Proxy', 'hover:text-blue-600 dark:hover:text-blue-400')}
+                                </div>
+                                <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-700/50 p-1.5 rounded-lg border border-slate-100 dark:border-slate-700">
+                                    <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 w-10 flex-shrink-0">CDN</span>
+                                    <input readonly value="${escapeHtml(publicUrl)}" class="flex-1 bg-transparent text-[10px] text-green-600 dark:text-green-400 truncate focus:outline-none" onclick="this.select()">
+                                    ${copyBtn(publicUrl, 'CDN', 'hover:text-green-600 dark:hover:text-green-400')}
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center mt-auto pt-2">
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${formatSize(item.size)}</span>
+                                <div class="flex gap-2">
+                                    <a href="${escapeHtml(proxyUrl)}" download="${name}" class="p-1.5 rounded-full hover:bg-blue-50 dark:hover:bg-slate-700 text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400"><i data-lucide="download" class="w-4 h-4"></i></a>
+                                    <button data-delete="${keyAttr}" class="p-1.5 rounded-full hover:bg-red-50 dark:hover:bg-slate-700 text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+
+                // === 列表行（OpenList 表格样式） ===
+                const fullTime = item.uploaded ? dayjs(item.uploaded).format('YYYY-MM-DD HH:mm:ss') : '-';
+                return `
+                <div ${itemAttrs} class="group flex items-center gap-3 px-4 py-2.5 cursor-pointer select-none file-row-hover transition-colors border-b border-slate-100 dark:border-slate-700/60 last:border-b-0${selectedClass}">
+                    <div class="flex items-center gap-3 flex-1 min-w-0">
+                        <div class="w-7 h-7 rounded-md bg-slate-50 dark:bg-slate-700/60 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                            ${previewHtml}
+                        </div>
+                        <p class="text-sm font-medium text-slate-700 dark:text-slate-200 truncate" title="${name}">${name}</p>
+                    </div>
+                    <span class="hidden sm:block w-24 text-right text-xs text-slate-500 dark:text-slate-400 flex-shrink-0">${formatSize(item.size)}</span>
+                    <span class="hidden lg:block w-40 text-right text-xs text-slate-500 dark:text-slate-400 flex-shrink-0">${fullTime}</span>
+                    <div class="hidden lg:flex w-20 justify-end items-center gap-0.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button data-copy="${escapeHtml(proxyUrl)}" title="复制链接" class="p-1.5 rounded hover:bg-slate-200/70 dark:hover:bg-slate-600 text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><i data-lucide="link" class="w-3.5 h-3.5"></i></button>
+                        <a href="${escapeHtml(proxyUrl)}" download="${name}" title="下载" class="p-1.5 rounded hover:bg-slate-200/70 dark:hover:bg-slate-600 text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><i data-lucide="download" class="w-3.5 h-3.5"></i></a>
+                        <button data-delete="${keyAttr}" title="删除" class="p-1.5 rounded hover:bg-red-50 dark:hover:bg-slate-600 text-slate-400 dark:text-slate-500 hover:text-red-500 dark:hover:text-red-400 transition-colors"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                </div>`;
             }).join('');
+
+            applySelection();
+            lucide.createIcons();
+        }
+
+        // === 3.1 加载骨架 / 失败态 ===
+        function renderSkeleton() {
+            const container = document.getElementById('fileList');
+            const isGrid = viewMode === 'grid';
+
+            container.className = isGrid
+                ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'
+                : 'flex flex-col bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden';
+            document.getElementById('fileCount').innerText = '加载中...';
+
+            const hint = `<div class="w-full flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500 px-4 py-3 ${isGrid ? 'col-span-full' : 'border-b border-slate-100 dark:border-slate-700/60'}">
+                <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> 正在加载文件列表...
+            </div>`;
+
+            const listHeader = `<div class="flex items-center gap-3 px-4 py-2 bg-slate-50/70 dark:bg-slate-800/70 border-b border-slate-100 dark:border-slate-700 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span class="flex-1">名称</span>
+                <span class="hidden sm:block w-24 text-right">大小</span>
+                <span class="hidden lg:block w-40 text-right">修改时间</span>
+                <span class="hidden lg:block w-20"></span>
+            </div>`;
+
+            const listItem = `<div class="flex items-center gap-3 px-4 py-2.5 animate-pulse border-b border-slate-100 dark:border-slate-700/60 last:border-b-0">
+                <div class="flex items-center gap-3 flex-1 min-w-0">
+                    <div class="w-7 h-7 rounded-md bg-slate-200/70 dark:bg-slate-700 flex-shrink-0"></div>
+                    <div class="h-3 bg-slate-200/70 dark:bg-slate-700 rounded w-1/3"></div>
+                </div>
+                <div class="hidden sm:block w-24 flex-shrink-0"><div class="h-3 ml-auto w-12 bg-slate-100 dark:bg-slate-700/60 rounded"></div></div>
+                <div class="hidden lg:block w-40 flex-shrink-0"><div class="h-3 ml-auto w-28 bg-slate-100 dark:bg-slate-700/60 rounded"></div></div>
+                <div class="hidden lg:block w-20 flex-shrink-0"></div>
+            </div>`;
+
+            const gridItem = `<div class="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl overflow-hidden animate-pulse">
+                <div class="h-10 bg-slate-100 dark:bg-slate-700/50"></div>
+                <div class="h-40 bg-slate-200/60 dark:bg-slate-700/50"></div>
+                <div class="p-4 space-y-3">
+                    <div class="h-3 bg-slate-100 dark:bg-slate-700/60 rounded w-1/2"></div>
+                    <div class="h-8 bg-slate-100 dark:bg-slate-700/60 rounded"></div>
+                    <div class="h-8 bg-slate-100 dark:bg-slate-700/60 rounded"></div>
+                </div>
+            </div>`;
+
+            container.innerHTML = isGrid
+                ? hint + gridItem.repeat(4)
+                : listHeader + hint + listItem.repeat(6);
+            lucide.createIcons();
+        }
+
+        function renderLoadError() {
+            const container = document.getElementById('fileList');
+            container.className = 'flex flex-col items-center justify-center py-20 text-slate-400 dark:text-slate-500';
+            document.getElementById('fileCount').innerText = '加载失败';
+            container.innerHTML = `<i data-lucide="cloud-off" class="w-12 h-12 mb-3 opacity-40"></i>
+                <p class="text-sm">加载失败，请检查网络或存储配置</p>
+                <button onclick="loadFiles('')" class="mt-4 px-4 py-2 text-xs font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">重试</button>`;
             lucide.createIcons();
         }
 
@@ -471,7 +622,7 @@
         function updateViewButtons() {
             const gridBtn = document.getElementById('btn-grid');
             const listBtn = document.getElementById('btn-list');
-            const activeClass = "shadow-sm bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400";
+            const activeClass = "shadow-sm bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400";
             const inactiveClass = "text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300";
 
             if (viewMode === 'grid') {
@@ -564,7 +715,7 @@
             if (domain) {
                 try {
                     const hostname = new URL(domain).hostname;
-                    indicator.innerHTML = `<span class="flex items-center gap-1 text-indigo-600 dark:text-indigo-400"><i data-lucide="globe" class="w-3 h-3"></i> ${hostname}</span>`;
+                    indicator.innerHTML = `<span class="flex items-center gap-1 text-blue-600 dark:text-blue-400"><i data-lucide="globe" class="w-3 h-3"></i> ${hostname}</span>`;
                 } catch(e) { indicator.innerText = domain; }
             } else {
                 indicator.innerHTML = `<span class="flex items-center gap-1 text-slate-400 dark:text-slate-500"><i data-lucide="server" class="w-3 h-3"></i> 代理模式 (Proxy)</span>`;
@@ -624,36 +775,360 @@
         }
 
         // === 8. 工具函数 ===
-        async function copyToClipboard(text) {
-            try { await navigator.clipboard.writeText(text); showToast('已复制', '链接已复制到剪贴板'); }
-            catch (err) { showToast('复制失败', '请手动复制', 'error'); }
+        async function copyToClipboard(text, message) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('已复制', message || '链接已复制到剪贴板');
+            } catch (err) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    ta.remove();
+                    showToast('已复制', message || '链接已复制到剪贴板');
+                } catch (fallbackErr) {
+                    showToast('复制失败', '请手动复制', 'error');
+                }
+            }
         }
 
         function updateBreadcrumb(prefix) {
             const parts = prefix.split('/').filter(p => p);
-            let html = '<span class="cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 text-slate-600 dark:text-slate-300 flex items-center" onclick="loadFiles(\'\')"><i data-lucide="home" class="w-4 h-4 mr-1"></i> 首页</span>';
+            let html = '<span class="cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 text-slate-600 dark:text-slate-300 flex items-center" onclick="loadFiles(\'\')"><i data-lucide="home" class="w-4 h-4 mr-1"></i> 首页</span>';
             let buildPath = '';
             parts.forEach(p => { 
                 buildPath += p + '/'; 
-                html += ` <i data-lucide="chevron-right" class="w-3 h-3 mx-1 text-slate-300 dark:text-slate-600"></i> <span class="cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 font-bold text-slate-600 dark:text-slate-300" onclick="loadFiles('${buildPath}')">${p}</span>`; 
+                html += ` <i data-lucide="chevron-right" class="w-3 h-3 mx-1 text-slate-300 dark:text-slate-600"></i> <span class="cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 font-bold text-slate-600 dark:text-slate-300" onclick="loadFiles('${buildPath}')">${p}</span>`; 
             });
             document.getElementById('breadcrumb').innerHTML = html;
             lucide.createIcons();
         }
 
-        async function deleteFile(e, key) {
-            e.stopPropagation();
-            if(!confirm('确定删除此文件吗？')) return;
+        // === 文件操作：删除 ===
+        async function deleteKeys(keys) {
+            keys = keys.filter(Boolean);
+            if (!keys.length) return;
+
+            const folderCount = keys.filter(k => k.endsWith('/')).length;
+            let message;
+            if (keys.length === 1) {
+                const name = baseName(keys[0]);
+                message = folderCount
+                    ? `确定删除文件夹「${name}」吗？\n文件夹内的所有文件都会被删除。`
+                    : `确定删除「${name}」吗？`;
+            } else {
+                message = `确定删除选中的 ${keys.length} 项吗？${folderCount ? `\n其中 ${folderCount} 个文件夹将被递归删除。` : ''}`;
+            }
+            if (!confirm(message)) return;
+
             setLoading(true);
-            try { await fetch(`/api/delete?key=${encodeURIComponent(key)}`, { method: 'DELETE' }); showToast('删除成功', ''); loadFiles(currentPath); }
-            catch(e) { showToast('删除失败', e.message, 'error'); }
-            setLoading(false);
+            try {
+                const res = await fetch('/api/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ keys })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    showToast('删除失败', (data.failures || []).slice(0, 3).join(', ') || '请重试', 'error');
+                    return;
+                }
+                showToast('删除成功', `已删除 ${keys.length} 项`);
+                selectedKeys.clear();
+                lastClickedIndex = -1;
+                await loadFiles(currentPath);
+            } catch (err) {
+                showToast('删除失败', err.message, 'error');
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        // === 下载 / 复制链接 ===
+        function downloadKey(key) {
+            const a = document.createElement('a');
+            a.href = proxyUrlFor(key);
+            a.download = baseName(key);
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function downloadKeys(keys) {
+            const files = keys.filter(k => !k.endsWith('/'));
+            if (!files.length) {
+                showToast('无法下载', '请选择文件（文件夹暂不支持打包下载）', 'error');
+                return;
+            }
+            files.forEach((key, i) => setTimeout(() => downloadKey(key), i * 250));
+            if (files.length !== keys.length) {
+                showToast('部分项目已跳过', `${keys.length - files.length} 个文件夹未下载`, 'error');
+            }
+        }
+
+        async function copyLinks(keys) {
+            const files = keys.filter(k => !k.endsWith('/'));
+            if (!files.length) {
+                showToast('无法复制链接', '文件夹没有可直接访问的链接', 'error');
+                return;
+            }
+            const text = files.map(k => publicUrlFor(k)).join('\n');
+            await copyToClipboard(text, files.length > 1 ? `已复制 ${files.length} 条链接` : '链接已复制');
+        }
+
+        // === 剪贴板：复制 / 移动 ===
+        function setClipboard(mode, keys) {
+            if (!keys.length) return;
+            clipboardState = { mode, keys: [...keys] };
+            const action = mode === 'copy' ? '复制' : '剪切';
+            showToast(`已${action}到剪贴板`, `共 ${keys.length} 项，进入目标文件夹后右键「粘贴到此处」`);
+        }
+
+        async function pasteTo(destPrefix) {
+            if (!clipboardState) return;
+            setLoading(true);
+            try {
+                const res = await fetch(`/api/${clipboardState.mode}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sources: clipboardState.keys, destPrefix })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    const failed = (data.failures || []).length;
+                    showToast('粘贴未完全成功', `${data.count || 0} 项成功${failed ? `，${failed} 项失败` : ''}`, 'error');
+                } else {
+                    const skipped = data.skipped ? `，跳过 ${data.skipped} 项` : '';
+                    showToast('粘贴成功', `${data.count} 项 -> /${destPrefix}${skipped}`);
+                }
+                await loadFiles(currentPath);
+            } catch (err) {
+                showToast('粘贴失败', err.message, 'error');
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        // === 重命名 ===
+        function openRename(key) {
+            renamingKey = key;
+            const input = document.getElementById('renameInput');
+            const name = baseName(key);
+            input.value = name;
+            document.getElementById('renameModal').classList.remove('hidden');
+            setTimeout(() => {
+                input.focus();
+                const dot = name.lastIndexOf('.');
+                if (!key.endsWith('/') && dot > 0) input.setSelectionRange(0, dot);
+                else input.select();
+            }, 30);
+        }
+
+        function closeRename() {
+            document.getElementById('renameModal').classList.add('hidden');
+            renamingKey = null;
+        }
+
+        async function submitRename() {
+            if (!renamingKey) return;
+            const newName = document.getElementById('renameInput').value.trim();
+            if (!newName || newName.includes('/') || newName === '.' || newName === '..') {
+                showToast('名称不合法', '不能为空，且不能包含 /', 'error');
+                return;
+            }
+
+            const key = renamingKey;
+            const btn = document.getElementById('renameConfirm');
+            btn.disabled = true;
+            setLoading(true);
+            try {
+                const res = await fetch('/api/rename', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ key, newName })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    showToast('重命名失败', data.error || '请重试', 'error');
+                    return;
+                }
+                closeRename();
+                selectedKeys.clear();
+                showToast('重命名成功', `已改为 ${newName}`);
+                await loadFiles(currentPath);
+            } catch (err) {
+                showToast('重命名失败', err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                setLoading(false);
+            }
+        }
+
+        // === 打开项目 ===
+        function openItem(item) {
+            if (!item) return;
+            if (item.isFolder) {
+                loadFiles(item.key);
+                return;
+            }
+            const category = getFileCategory(baseName(item.key));
+            if (['image', 'video', 'audio'].includes(category.type)) {
+                window.open(publicUrlFor(item.key), '_blank');
+            } else {
+                downloadKey(item.key);
+            }
+        }
+
+        // === 选中模型 ===
+        function selectItem(key, index, e) {
+            const item = findItem(key);
+            const withModifier = e.ctrlKey || e.metaKey || e.shiftKey;
+
+            // 文件夹：普通单击直接进入（按住 Ctrl/Cmd/Shift 时才参与多选）
+            if (item && item.isFolder && !withModifier) {
+                loadFiles(key);
+                return;
+            }
+
+            if (e.shiftKey && lastClickedIndex >= 0 && lastClickedIndex < visibleItems.length) {
+                const start = Math.min(lastClickedIndex, index);
+                const end = Math.max(lastClickedIndex, index);
+                if (!(e.ctrlKey || e.metaKey)) selectedKeys.clear();
+                for (let i = start; i <= end; i++) selectedKeys.add(visibleItems[i].key);
+            } else if (e.ctrlKey || e.metaKey) {
+                if (selectedKeys.has(key)) selectedKeys.delete(key);
+                else selectedKeys.add(key);
+                lastClickedIndex = index;
+            } else {
+                selectedKeys = new Set([key]);
+                lastClickedIndex = index;
+            }
+            applySelection();
+        }
+
+        function clearSelection() {
+            selectedKeys.clear();
+            lastClickedIndex = -1;
+            applySelection();
+        }
+
+        function applySelection() {
+            document.querySelectorAll('#fileList [data-key]').forEach(el => {
+                el.classList.toggle('file-item-selected', selectedKeys.has(el.dataset.key));
+            });
+
+            const bar = document.getElementById('selectionBar');
+            if (!bar) return;
+            if (selectedKeys.size > 0) {
+                document.getElementById('selectionCount').innerText = `已选 ${selectedKeys.size} 项`;
+                bar.classList.remove('hidden');
+            } else {
+                document.getElementById('selectionCount').innerText = '已选 0 项';
+                bar.classList.add('hidden');
+            }
+        }
+
+        function findItem(key) {
+            return allFiles.find(f => f.key === key) || visibleItems.find(f => f.key === key);
+        }
+
+        // === 右键菜单 ===
+        function showContextMenu(x, y, key) {
+            const items = [];
+
+            if (!key) {
+                items.push({ label: '粘贴到此处', icon: 'clipboard-paste', disabled: !clipboardState, action: () => pasteTo(currentPath) });
+                items.push({ label: '刷新', icon: 'refresh-cw', action: () => loadFiles(currentPath) });
+            } else {
+                if (!selectedKeys.has(key)) {
+                    selectedKeys = new Set([key]);
+                    lastClickedIndex = visibleItems.findIndex(i => i.key === key);
+                    applySelection();
+                }
+
+                const item = findItem(key);
+                const targets = [...selectedKeys];
+
+                if (targets.length === 1 && item) {
+                    items.push({ label: '打开', icon: 'external-link', action: () => openItem(item) });
+                    if (!item.isFolder) {
+                        items.push({ label: '下载', icon: 'download', action: () => downloadKeys(targets) });
+                        items.push({ label: '复制链接', icon: 'link', action: () => copyLinks(targets) });
+                    }
+                    items.push({ divider: true });
+                    items.push({ label: '重命名', icon: 'pencil', action: () => openRename(key) });
+                    items.push({ label: '移动', icon: 'folder-input', action: () => setClipboard('move', targets) });
+                    items.push({ label: '复制', icon: 'copy', action: () => setClipboard('copy', targets) });
+                    items.push({ divider: true });
+                    if (item.isFolder && clipboardState) {
+                        items.push({ label: '粘贴到此处', icon: 'clipboard-paste', action: () => pasteTo(key) });
+                    }
+                    items.push({ label: '删除', icon: 'trash-2', danger: true, action: () => deleteKeys(targets) });
+                } else {
+                    const files = targets.filter(k => !k.endsWith('/'));
+                    items.push({ label: `下载 (${files.length})`, icon: 'download', disabled: files.length === 0, action: () => downloadKeys(targets) });
+                    items.push({ label: `复制链接 (${files.length})`, icon: 'link', disabled: files.length === 0, action: () => copyLinks(targets) });
+                    items.push({ divider: true });
+                    items.push({ label: `复制 (${targets.length})`, icon: 'copy', action: () => setClipboard('copy', targets) });
+                    items.push({ label: `移动 (${targets.length})`, icon: 'folder-input', action: () => setClipboard('move', targets) });
+                    items.push({ divider: true });
+                    items.push({ label: `删除 (${targets.length})`, icon: 'trash-2', danger: true, action: () => deleteKeys(targets) });
+                }
+            }
+
+            renderContextMenu(items, x, y);
+        }
+
+        let contextHandlers = [];
+
+        function renderContextMenu(items, x, y) {
+            const menu = document.getElementById('contextMenu');
+            contextHandlers = [];
+            let actionIndex = 0;
+
+            menu.innerHTML = items.map(item => {
+                if (item.divider) return `<div class="my-1 border-t border-slate-100 dark:border-slate-700"></div>`;
+                const idx = item.action ? actionIndex++ : -1;
+                if (item.action) contextHandlers.push(item.action);
+                const dangerClass = item.danger ? 'text-red-600 dark:text-red-400' : 'text-slate-700 dark:text-slate-200';
+                const stateClass = item.disabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-100 dark:hover:bg-slate-700';
+                return `<button data-ctx="${idx}" ${item.disabled ? 'disabled' : ''} class="w-full flex items-center gap-3 px-3 py-2 text-left text-sm ${dangerClass} ${stateClass} transition-colors">
+                    <i data-lucide="${item.icon}" class="w-4 h-4 flex-shrink-0"></i><span>${escapeHtml(item.label)}</span>
+                </button>`;
+            }).join('');
+
+            menu.classList.remove('hidden');
+            menu.style.left = `${x}px`;
+            menu.style.top = `${y}px`;
+
+            const rect = menu.getBoundingClientRect();
+            if (x + rect.width > window.innerWidth - 8) menu.style.left = `${Math.max(8, x - rect.width)}px`;
+            if (y + rect.height > window.innerHeight - 8) menu.style.top = `${Math.max(8, window.innerHeight - rect.height - 8)}px`;
+
+            lucide.createIcons();
+        }
+
+        function closeContextMenu() {
+            document.getElementById('contextMenu').classList.add('hidden');
+        }
+
+        // === 上传目标显示 ===
+        function updateUploadTarget() {
+            const el = document.getElementById('uploadTarget');
+            if (!el) return;
+            el.textContent = currentPath ? `/${currentPath}` : '/';
+            el.title = currentPath || '/';
         }
 
         // === 9. 上传逻辑 ===
         async function uploadFiles(files) {
-            const path = document.getElementById('uploadPath').value.trim();
-            let cleanPath = path.replace(/^\/+/,''); 
+            // 上传目标 = 当前所在目录（自动跟随文件夹导航）
+            const uploadPath = currentPath;
+            let cleanPath = uploadPath.replace(/^\/+/,''); 
             if (cleanPath && !cleanPath.endsWith('/')) cleanPath += '/';
             
             const webpEnabled = localStorage.getItem('webpEnabled') !== 'false';
@@ -682,8 +1157,8 @@
                 } catch(e) { console.error(e); }
             }
             setLoading(false);
-            showToast('上传完成', `成功上传 ${count} 个文件`);
-            loadFiles(currentPath);
+            showToast('上传完成', `成功上传 ${count} 个文件到 /${cleanPath}`);
+            if (currentPath === uploadPath) await loadFiles(currentPath);
         }
 
         async function processImage(file, quality) {
@@ -758,6 +1233,169 @@
             const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
             const i = Math.floor(Math.log(bytes) / Math.log(k));
             return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // === 11. 事件委托：单击选中 / 双击打开 / 右键菜单 / 长按 ===
+        const fileListEl = document.getElementById('fileList');
+        const scrollContainerEl = document.getElementById('scrollContainer');
+
+        fileListEl.addEventListener('click', (e) => {
+            if (Date.now() < suppressClickUntil) return;
+
+            const deleteBtn = e.target.closest('[data-delete]');
+            if (deleteBtn) {
+                e.stopPropagation();
+                deleteKeys([deleteBtn.dataset.delete]);
+                return;
+            }
+
+            const copyBtn = e.target.closest('[data-copy]');
+            if (copyBtn) {
+                e.stopPropagation();
+                copyToClipboard(copyBtn.dataset.copy);
+                return;
+            }
+
+            if (e.target.closest('a[download]')) return;   // 交给浏览器处理下载
+            if (e.target.closest('audio, video')) return;  // 媒体控件自己处理
+
+            const itemEl = e.target.closest('[data-key]');
+            if (!itemEl) {
+                clearSelection();
+                return;
+            }
+            selectItem(itemEl.dataset.key, Number(itemEl.dataset.index), e);
+        });
+
+        fileListEl.addEventListener('dblclick', (e) => {
+            if (e.target.closest('[data-delete], [data-copy], a[download], audio, video')) return;
+            const itemEl = e.target.closest('[data-key]');
+            if (!itemEl) return;
+            openItem(findItem(itemEl.dataset.key));
+        });
+
+        fileListEl.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            const itemEl = e.target.closest('[data-key]');
+            showContextMenu(e.clientX, e.clientY, itemEl ? itemEl.dataset.key : null);
+        });
+
+        scrollContainerEl.addEventListener('click', (e) => {
+            if (e.target === scrollContainerEl) clearSelection();
+        });
+        scrollContainerEl.addEventListener('contextmenu', (e) => {
+            if (e.target === scrollContainerEl) {
+                e.preventDefault();
+                showContextMenu(e.clientX, e.clientY, null);
+            }
+        });
+
+        // 移动端长按呼出菜单
+        let touchTimer = null;
+        let touchStart = null;
+
+        fileListEl.addEventListener('touchstart', (e) => {
+            const itemEl = e.target.closest('[data-key]');
+            if (!itemEl) return;
+            if (e.target.closest('[data-delete], [data-copy], a[download], audio, video')) return;
+            const touch = e.touches[0];
+            touchStart = { x: touch.clientX, y: touch.clientY };
+            touchTimer = setTimeout(() => {
+                touchTimer = null;
+                suppressClickUntil = Date.now() + 600;
+                const key = itemEl.dataset.key;
+                if (!selectedKeys.has(key)) {
+                    selectedKeys = new Set([key]);
+                    lastClickedIndex = Number(itemEl.dataset.index);
+                    applySelection();
+                }
+                showContextMenu(touch.clientX, touch.clientY, key);
+            }, 550);
+        }, { passive: true });
+
+        fileListEl.addEventListener('touchmove', (e) => {
+            if (!touchTimer || !touchStart) return;
+            const touch = e.touches[0];
+            if (Math.hypot(touch.clientX - touchStart.x, touch.clientY - touchStart.y) > 10) {
+                clearTimeout(touchTimer);
+                touchTimer = null;
+            }
+        }, { passive: true });
+
+        fileListEl.addEventListener('touchend', () => {
+            if (touchTimer) { clearTimeout(touchTimer); touchTimer = null; }
+            touchStart = null;
+        });
+
+        // === 12. 批量操作栏 ===
+        document.getElementById('selectionBar').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-bulk]');
+            if (!btn) return;
+            const keys = [...selectedKeys];
+            switch (btn.dataset.bulk) {
+                case 'download': downloadKeys(keys); break;
+                case 'copy': setClipboard('copy', keys); break;
+                case 'move': setClipboard('move', keys); break;
+                case 'delete': deleteKeys(keys); break;
+                case 'clear': clearSelection(); break;
+            }
+        });
+
+        // === 13. 右键菜单点击 & 全局关闭 ===
+        document.getElementById('contextMenu').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-ctx]');
+            if (!btn || btn.disabled) return;
+            const action = contextHandlers[Number(btn.dataset.ctx)];
+            closeContextMenu();
+            if (action) action();
+        });
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('contextMenu');
+            if (!menu.contains(e.target)) closeContextMenu();
+
+            // 点击任意空白区域清除选中（不打断行、菜单、批量栏、弹窗和表单控件上的操作）
+            if (!selectedKeys.size) return;
+            const target = e.target;
+            if (target.closest('[data-key], #contextMenu, #selectionBar, #renameModal, #settingsModal, #loginModal, #dropZone, #loading, button, a, input, audio, video')) return;
+            clearSelection();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeContextMenu();
+                if (!document.getElementById('renameModal').classList.contains('hidden')) closeRename();
+            }
+        });
+
+        window.addEventListener('scroll', closeContextMenu, true);
+        window.addEventListener('resize', closeContextMenu);
+
+        // === 14. 路径与转义工具 ===
+        function escapeHtml(value) {
+            return String(value === undefined || value === null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function baseName(key) {
+            const trimmed = key.endsWith('/') ? key.slice(0, -1) : key;
+            return trimmed.slice(trimmed.lastIndexOf('/') + 1);
+        }
+
+        function encodeKey(key) {
+            return key.split('/').map(encodeURIComponent).join('/');
+        }
+
+        function proxyUrlFor(key) {
+            return `${window.location.origin}/api/file/${encodeKey(key)}`;
+        }
+
+        function publicUrlFor(key) {
+            return customDomain ? `${customDomain}/${encodeKey(key)}` : proxyUrlFor(key);
         }
     </script>
 </body>
